@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费 AI 提示词合集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17122b;background:linear-gradient(135deg,#ffeef7,#eef2ff 45%,#e8fbff)}
+header{padding:42px 20px 10px;text-align:center}h1{font-size:clamp(32px,5vw,58px);margin:0 0 10px;letter-spacing:-1px}
+.sub{color:#5b5470;max-width:760px;margin:auto;line-height:1.7}
+.topics{display:flex;gap:16px;overflow-x:auto;padding:26px max(20px,4vw);scroll-snap-type:x mandatory}
+.topic{flex:0 0 280px;height:360px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;box-shadow:0 14px 36px rgba(60,40,120,.18);background:#ddd}
+.topic img{width:100%;height:100%;object-fit:cover;display:block}
+.topic b{position:absolute;left:16px;bottom:14px;color:#fff;font-size:22px;text-shadow:0 2px 12px #0009}
+.topic span{position:absolute;left:14px;top:14px;background:#0009;color:#fff;padding:4px 10px;border-radius:99px;font-size:13px}
+.panel{margin:8px max(16px,4vw);background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(60,40,120,.1)}
+#q{width:100%;padding:14px 18px;border:1px solid #ddd6f3;border-radius:99px;font-size:16px;outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.row label{font-weight:700;color:#6b6285;margin-right:2px}
+.pill{border:1px solid #ddd6f3;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px}
+.pill.on{background:#6d28d9;color:#fff;border-color:#6d28d9}.pill i{font-style:normal;opacity:.65;font-size:12px}
+#count{margin:14px max(20px,4vw);color:#6b6285}
+.grid{columns:4;column-gap:16px;padding:0 max(16px,4vw) 40px}
+@media(max-width:1100px){.grid{columns:3}}@media(max-width:720px){.grid{columns:2}.topic{flex-basis:220px;height:300px}}
+.card{break-inside:avoid;margin:0 0 16px;background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 6px 20px rgba(60,40,120,.1)}
+.card img{width:100%;height:auto;display:block}
+.card .ph{padding:44px 16px;text-align:center;background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed;font-weight:700}
+.card .m{padding:12px 14px}.card h3{margin:0 0 6px;font-size:16px;line-height:1.4}
+.tags{color:#7a7292;font-size:12px;line-height:1.6}.badge{display:inline-block;background:#f3e8ff;color:#6d28d9;border-radius:6px;padding:1px 7px;margin-right:5px}
+.play{color:#db2777;font-weight:700}
+dialog{border:0;border-radius:22px;padding:0;width:min(1080px,94vw);max-height:92vh;overflow:hidden}
+dialog::backdrop{background:#17122bb8}
+.dwrap{display:grid;grid-template-columns:1.15fr 1fr;max-height:92vh}
+@media(max-width:760px){.dwrap{grid-template-columns:1fr;overflow:auto}}
+.dmedia{background:#111;display:flex;align-items:center;justify-content:center;min-height:320px}
+.dmedia img,.dmedia video{width:100%;height:100%;max-height:92vh;object-fit:contain;display:block}
+.dbody{padding:24px;overflow:auto}.dbody h2{margin:0 0 8px}.dbody pre{white-space:pre-wrap;background:#f7f5ff;border-radius:12px;padding:14px;line-height:1.7;font-family:inherit}
+.btn{background:#6d28d9;color:#fff;border:0;border-radius:99px;padding:11px 22px;font-size:15px;cursor:pointer;margin-right:8px}
+.btn2{background:#fff;color:#6d28d9;border:1px solid #c4b5fd}
+#more{display:block;margin:0 auto 50px}
+</style></head><body>
+<header><h1>免费 AI 提示词合集</h1><p class="sub">8882 条视频与图片提示词，专题、模型、分类自由筛选。点开案例看完整画面与视频，一键复制 Prompt。</p></header>
+<section class="topics" id="topics"></section>
+<section class="panel">
+<input id="q" placeholder="搜索标题、提示词、标签…">
+<div class="row" id="types"><label>类型</label></div>
+<div class="row" id="models"><label>模型</label></div>
+<div class="row" id="cats"><label>分类</label></div>
+</section>
+<p id="count">加载中…</p>
+<main class="grid" id="grid"></main>
+<button class="btn" id="more">加载更多</button>
+<dialog id="dlg"><div class="dwrap"><div class="dmedia" id="dmedia"></div><div class="dbody" id="dbody"></div></div></dialog>
+<script>
+let ALL=[],view=[],shown=0;const PAGE=60;
+let F={q:'',type:'全部',model:'全部',cat:'全部'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function modelsOf(r){try{let m=r.models;if(typeof m==='string')m=JSON.parse(m.replace(/'/g,'"'));return Array.isArray(m)?m:[m].filter(Boolean)}catch(e){return[]}}
+function tagsOf(r){try{let m=r.tags;if(typeof m==='string')m=JSON.parse(m.replace(/'/g,'"'));return Array.isArray(m)?m:[]}catch(e){return[]}}
+async function load(){
+ const idx=await(await fetch('data/index.json')).json();
+ const parts=await Promise.all(idx.shards.map(s=>fetch('data/'+s).then(r=>r.json())));
+ ALL=parts.flat();
+ // 有视频/有图优先
+ ALL.sort((a,b)=>((b.video?2:b.cover?1:0)-(a.video?2:a.cover?1:0)));
+ buildTopics();buildPills();apply();
+}
+function countBy(fn){const m=new Map();ALL.forEach(r=>fn(r).forEach(k=>m.set(k,(m.get(k)||0)+1)));return[...m].sort((a,b)=>b[1]-a[1])}
+function buildTopics(){
+ const cats=countBy(r=>[r.category||'其他']).slice(0,10);
+ $('topics').innerHTML=cats.map(([c,n])=>{
+  const cover=(ALL.find(r=>r.category===c&&r.cover)||{}).cover||'';
+  return `<div class="topic" data-cat="${esc(c)}">${cover?`<img loading="lazy" src="${esc(cover)}">`:''}<span>${n} 个示例</span><b>${esc(c)}</b></div>`}).join('');
+ document.querySelectorAll('.topic').forEach(el=>el.onclick=()=>{F.cat=el.dataset.cat;buildPills();apply();window.scrollTo({top:600,behavior:'smooth'})});
+}
+function pillRow(el,items,key){
+ el.innerHTML=`<label>${el.id==='types'?'类型':el.id==='models'?'模型':'分类'}</label>`+
+  items.map(([k,n])=>`<button class="pill ${F[key]===k?'on':''}" data-k="${esc(k)}">${esc(k)} <i>${n}</i></button>`).join('');
+ el.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{F[key]=b.dataset.k;buildPills();apply()});
+}
+function buildPills(){
+ pillRow($('types'),[['全部',ALL.length],['视频',ALL.filter(r=>r.type!=='image').length],['图片',ALL.filter(r=>r.type==='image').length],['可播放',ALL.filter(r=>r.video).length]],'type');
+ pillRow($('models'),[['全部',ALL.length],...countBy(modelsOf).slice(0,14)],'model');
+ pillRow($('cats'),[['全部',ALL.length],...countBy(r=>[r.category||'其他']).slice(0,16)],'cat');
+}
+function apply(){
+ const q=F.q.trim().toLowerCase();
+ view=ALL.filter(r=>{
+  if(F.type==='视频'&&r.type==='image')return false;
+  if(F.type==='图片'&&r.type!=='image')return false;
+  if(F.type==='可播放'&&!r.video)return false;
+  if(F.model!=='全部'&&!modelsOf(r).includes(F.model))return false;
+  if(F.cat!=='全部'&&r.category!==F.cat)return false;
+  if(q&&!(r.title+' '+r.prompt+' '+(r.promptZh||'')+' '+tagsOf(r).join(' ')).toLowerCase().includes(q))return false;
+  return true});
+ shown=0;$('grid').innerHTML='';more();
+ $('count').textContent=`共 ${view.length} 条`;
+}
+function card(r,i){
+ const media=r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="">`:`<div class="ph">${esc(r.category||'AI 提示词')}</div>`;
+ return `<article class="card" data-i="${i}">${media}<div class="m"><h3>${esc(r.title)}</h3>
+ <div class="tags">${r.video?'<span class="play">▶ 可播放</span> ':'<span class="badge">无视频源</span> '}${modelsOf(r).map(m=>`<span class="badge">${esc(m)}</span>`).join('')}${esc(tagsOf(r).join(' · '))}</div></div></article>`;
+}
+function more(){
+ const slice=view.slice(shown,shown+PAGE);
+ $('grid').insertAdjacentHTML('beforeend',slice.map((r,j)=>card(r,shown+j)).join(''));
+ shown+=slice.length;
+ $('more').style.display=shown<view.length?'block':'none';
+ document.querySelectorAll('.card').forEach(el=>el.onclick=()=>openDlg(view[+el.dataset.i]));
+}
+function openDlg(r){
+ $('dmedia').innerHTML=r.video
+  ?`<video controls autoplay playsinline poster="${esc(r.cover||'')}" src="${esc(r.video)}"></video>`
+  :(r.cover?`<img src="${esc(r.cover)}">`:`<div class="ph" style="color:#fff">无预览图</div>`);
+ $('dbody').innerHTML=`<h2>${esc(r.title)}</h2>
+ <p class="tags">${modelsOf(r).map(m=>`<span class="badge">${esc(m)}</span>`).join('')} ${esc(r.category||'')} ${esc(r.ratio||'')} · 来源 ${esc(r.source||'')} · ${esc(r.license||'')}</p>
+ ${r.promptZh?`<h4>中文提示词</h4><pre>${esc(r.promptZh)}</pre>`:''}
+ <h4>Prompt</h4><pre>${esc(r.prompt)}</pre>
+ <button class="btn" id="copy">一键复制 Prompt</button>
+ ${r.sourceUrl?`<a class="btn btn2" style="text-decoration:none" target="_blank" href="${esc(r.sourceUrl)}">原帖</a>`:''}
+ <button class="btn btn2" onclick="document.getElementById('dlg').close()">关闭</button>`;
+ $('copy').onclick=async e=>{await navigator.clipboard.writeText(r.promptZh||r.prompt);e.target.textContent='已复制 ✓'};
+ $('dlg').showModal();
+}
+$('q').oninput=e=>{F.q=e.target.value;apply()};
+$('more').onclick=more;
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){$('dlg').close();$('dmedia').innerHTML=''}});
+$('dlg').addEventListener('close',()=>$('dmedia').innerHTML='');
+load();
+</script></body></html>
