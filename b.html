@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="dsh-design" content="web 1440x900"><title>方向B·极简瀑布流·免费AI提示词合集</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,4vw);backdrop-filter:blur(14px)}
+nav b{font-size:18px}nav a{color:inherit;text-decoration:none;margin-left:14px;font-size:14px}
+header{padding:36px 20px 8px;text-align:center}h1{font-size:clamp(32px,5vw,56px);margin:0 0 10px;letter-spacing:-1px}.sub{max-width:760px;margin:auto;line-height:1.7;opacity:.75}
+.topics{display:flex;gap:16px;overflow-x:auto;padding:24px max(16px,4vw);scrollbar-width:none}.topics::-webkit-scrollbar{display:none}
+.topic{flex:0 0 260px;height:340px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;background:#8882}
+.topic img{width:100%;height:100%;object-fit:cover;display:block}.topic b{position:absolute;left:16px;bottom:14px;color:#fff;font-size:21px;text-shadow:0 2px 12px #000c}.topic span{position:absolute;left:14px;top:14px;background:#0009;color:#fff;padding:4px 10px;border-radius:99px;font-size:13px}
+.panel{margin:8px max(16px,4vw);border-radius:20px;padding:16px}
+#q{width:100%;padding:15px 20px;border-radius:99px;font-size:16px;outline:none;border:1px solid #8884;background:#fff;color:#111}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.row label{font-weight:700;opacity:.6}
+.pill{border:1px solid #8885;background:transparent;color:inherit;border-radius:99px;padding:6px 12px;cursor:pointer}.pill i{font-style:normal;opacity:.6;font-size:12px}
+#count{margin:14px max(20px,4vw);opacity:.65}
+.grid{columns:4;column-gap:16px;padding:0 max(16px,4vw) 40px}
+@media(max-width:1100px){.grid{columns:3}}@media(max-width:720px){.grid{columns:2}.topic{flex-basis:200px;height:280px}}
+.card{break-inside:avoid;margin:0 0 16px;border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.card img{width:100%;height:auto;display:block}.media{position:relative}.playbtn{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 16px #000;opacity:0;transition:.2s;background:#0003}.card:hover .playbtn{opacity:1}
+.ph{padding:44px 16px;text-align:center;font-weight:700;background:#8882}.card .m{padding:12px 14px}.card h3{margin:0 0 6px;font-size:15px;line-height:1.45}
+.tags{font-size:12px;line-height:1.7;opacity:.75}.badge{display:inline-block;border-radius:6px;padding:1px 7px;margin-right:5px;background:#8883}
+dialog{border:0;border-radius:22px;padding:0;width:min(1080px,94vw);max-height:92vh;overflow:hidden}dialog::backdrop{background:#000b}
+.dwrap{display:grid;grid-template-columns:1.15fr 1fr;max-height:92vh}@media(max-width:760px){.dwrap{grid-template-columns:1fr;overflow:auto}}
+.dmedia{background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;color:#fff}
+.dmedia img,.dmedia video{width:100%;max-height:92vh;object-fit:contain;display:block}.verr{padding:16px}.verr a{color:#fff}
+.dbody{padding:24px;overflow:auto;background:#fff;color:#17122b}.dbody pre{white-space:pre-wrap;background:#f4f4f6;border-radius:12px;padding:14px;line-height:1.7;font-family:inherit;max-height:300px;overflow:auto}
+.btn{border:0;border-radius:99px;padding:11px 20px;cursor:pointer;margin:0 8px 8px 0;text-decoration:none;display:inline-block;background:#111;color:#fff}.btn2{background:#fff;color:#111;border:1px solid #ccc}
+#more{display:block;margin:0 auto 50px}
+body{color:#18181b;background:#f4f4f5}nav{background:#ffffffe8;border-bottom:1px solid #e4e4e7}header{padding-top:54px}.topics{display:none}.panel{background:transparent;padding:8px 0}.card{background:#fff;border:1px solid #e4e4e7}.grid{columns:5}@media(max-width:1200px){.grid{columns:4}}@media(max-width:900px){.grid{columns:3}}@media(max-width:600px){.grid{columns:2}}.pill.on{background:#18181b;color:#fff}.btn{background:#18181b}</style></head><body>
+<nav><b>AI 提示词合集</b><span><a href="compare.html">三版对比</a><a href="a.html">A 粉紫</a><a href="b.html">B 极简</a><a href="c.html">C 影院</a></span></nav>
+<header><h1>免费 AI 提示词合集</h1><p class="sub">方向B·极简瀑布流（minimal 极简白）· 8882 条视频与图片提示词，点开看完整画面与视频，一键复制。</p></header>
+<section class="topics" id="topics"></section>
+<section class="panel"><input id="q" placeholder="搜索标题、提示词、标签…"><div class="row" id="types"></div><div class="row" id="models"></div><div class="row" id="cats"></div></section>
+<p id="count">加载中…</p><main class="grid" id="grid"></main><button class="btn" id="more">加载更多</button>
+<dialog id="dlg"><div class="dwrap"><div class="dmedia" id="dmedia"></div><div class="dbody" id="dbody"></div></div></dialog>
+<script src="app.js"></script></body></html>
