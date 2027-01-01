@@ -9,7 +9,7 @@ RAW = "https://raw.githubusercontent.com/{repo}/main/{path}"
 SOURCES = [
     ("lukaizj/video-prompt-hub", "MIT", "data/prompts.json"),
     ("museaigen/awesome-muse-prompts", "MIT", "data/prompts.json"),
-    ("kafanxx/awesome-seedance", "MIT", "data/cases.json"),
+    ("LearnPrompt/awesome-seedance", "MIT", "data/cases.json"),
     ("cclank/lanshu-awesome-ai-video-kit", "MIT", "prompts/data/all-prompts.json"),
     ("FreeCreateApp/awesome-ai-video-prompts", "MIT", "prompts/library.json"),
     ("Li-Evan/awesome-ai-video-prompts", "CC-BY-4.0", None),  # site/p/*.json shards
@@ -117,13 +117,19 @@ def main():
         for f in ("video", "cover"):
             if x.get(f, "").startswith("https://goodcase.ai/media/"):
                 x[f] = x[f].replace("https://goodcase.ai/media/", "https://media.goodcase.ai/media/", 1)
+    # R2 backup address is deterministic: media.wetool.eu.org/videos/<basename>
+    # (mirrored by scripts/mirror_r2.py; original stays primary)
+    for x in all_items:
+        v = x.get("video", "")
+        if v.startswith(("https://media.goodcase.ai/", "https://img.museaigen.com/")) and v.endswith(".mp4"):
+            x["videoBackup"] = "https://media.wetool.eu.org/videos/" + v.rsplit("/", 1)[-1]
     seen, deduped = {}, []
     for x in all_items:
         key = hashlib.sha256(re.sub(r"\s+", " ", (x["prompt"] or x["promptZh"]).lower())[:600].encode()).hexdigest()
         if key in seen:
             # merge: keep first entry but fill missing media/link fields from duplicates
             keep = seen[key]
-            for f in ("video", "cover", "sourceUrl", "ratio", "promptZh"):
+            for f in ("video", "videoBackup", "cover", "sourceUrl", "ratio", "promptZh"):
                 if not keep.get(f) and x.get(f):
                     keep[f] = x[f]
             if keep.get("video"):

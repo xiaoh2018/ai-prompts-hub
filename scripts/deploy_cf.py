@@ -6,7 +6,9 @@ from dynamic_credentials import add_surrogate_to_request, read_json_response
 
 BASE = "https://api.cloudflare.com/client/v4"
 ROOT = os.path.expanduser("~/workspace/tools/video-prompts-integrated")
-FILES = ["index.html","a.html","b.html","c.html","compare.html","app.js", "data/index.json"] + [f"data/prompts-{i}.json" for i in range(5)]
+import glob as _glob
+FILES = ["index.html","a.html","b.html","c.html","compare.html","app.js", "data/index.json"] + sorted(
+    os.path.relpath(p, ROOT) for p in _glob.glob(os.path.join(ROOT, "data/prompts-*.json")))
 
 def call(method, path, body=None, raw_headers=None):
     data = json.dumps(body).encode() if body is not None else None

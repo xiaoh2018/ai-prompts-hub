@@ -1,126 +1,317 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>免费 AI 提示词合集</title>
+<title>AI 提示词库 · 免费 AI 提示词合集</title>
+<meta name="description" content="8882 条视频与图片 AI 提示词，专题、模型、分类、标签自由筛选，点开看完整画面与视频，一键复制 Prompt。">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17122b;background:linear-gradient(135deg,#ffeef7,#eef2ff 45%,#e8fbff)}
-header{padding:42px 20px 10px;text-align:center}h1{font-size:clamp(32px,5vw,58px);margin:0 0 10px;letter-spacing:-1px}
-.sub{color:#5b5470;max-width:760px;margin:auto;line-height:1.7}
-.topics{display:flex;gap:16px;overflow-x:auto;padding:26px max(20px,4vw);scroll-snap-type:x mandatory}
-.topic{flex:0 0 280px;height:360px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;box-shadow:0 14px 36px rgba(60,40,120,.18);background:#ddd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#17122b;background:#f4f2f8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+/* pastel halo backdrop like museaigen */
+.halo{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(720px 460px at 8% -4%,#ffd9ec 0,transparent 62%),
+ radial-gradient(820px 520px at 88% 2%,#cfe4ff 0,transparent 62%),
+ radial-gradient(640px 520px at 2% 62%,#c9f5e6 0,transparent 60%),
+ radial-gradient(700px 560px at 98% 78%,#ffe3c2 0,transparent 60%),
+ linear-gradient(180deg,#fdf4fa,#eef1ff 42%,#f4f2f8)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 4px 24px rgba(80,50,140,.06)}
+.navin{max-width:1440px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px;background:linear-gradient(135deg,#ec4899,#8b5cf6 55%,#3b82f6);box-shadow:0 6px 16px rgba(139,92,246,.4)}
+.logo em{font-style:normal;background:linear-gradient(90deg,#db2777,#7c3aed,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:6px;margin-right:auto}
+.navlinks a{padding:8px 16px;border-radius:99px;font-size:15px;color:#3d3654}
+.navlinks a.on{background:#17122b;color:#fff;font-weight:600}
+.navlinks a:hover:not(.on){background:rgba(124,58,237,.1)}
+.navright{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.countbadge{font-size:13px;color:#6b6285;background:#fff;border:1px solid #e6def7;padding:6px 12px;border-radius:99px}
+.cta{background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;border:0;padding:10px 20px;border-radius:99px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(219,39,119,.3)}
+.cta:hover{filter:brightness(1.08)}
+@media(max-width:860px){.navlinks,.countbadge{display:none}.navright{margin-left:auto}}
+/* hero */
+header{padding:56px 24px 8px;text-align:center}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.75);border:1px solid #eadff8;color:#7c3aed;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px}
+h1{font-size:clamp(38px,5.4vw,64px);margin:18px 0 12px;letter-spacing:-1.5px;line-height:1.08}
+h1 .grad{background:linear-gradient(90deg,#db2777,#7c3aed 55%,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#5b5470;max-width:720px;margin:auto;line-height:1.75;font-size:16px}
+.sub b{color:#17122b}
+.searchbar{max-width:760px;margin:28px auto 0;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e9e1f8;border-radius:99px;padding:6px 6px 6px 22px;box-shadow:0 16px 40px rgba(80,50,140,.13)}
+.searchbar svg{flex:none;color:#9a8fb8}
+.searchbar input{flex:1;border:0;outline:none;font-size:16px;background:transparent;color:#17122b;min-width:0}
+.searchbar input::placeholder{color:#a79cc0}
+.searchbar button{flex:none;background:#17122b;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:15px;cursor:pointer}
+.hot{margin-top:16px;font-size:13px;color:#8a7fa8;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hot button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);border-radius:99px;padding:5px 13px;cursor:pointer;color:#5b5470;font-size:13px}
+.hot button:hover{color:#7c3aed;border-color:#c4b5fd}
+/* topics */
+.secthead{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px}
+.secthead h2{font-size:24px;margin:0;letter-spacing:-.5px}
+.secthead span{color:#8a7fa8;font-size:14px}
+.secthead .sp{flex:1}
+.arrowbtn{width:38px;height:38px;border-radius:50%;border:1px solid #e6def7;background:#fff;cursor:pointer;font-size:17px;color:#5b5470;box-shadow:0 4px 14px rgba(80,50,140,.08)}
+.arrowbtn:hover{color:#7c3aed}
+.topics{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cdbcf2 transparent}
+.topic{flex:0 0 252px;height:330px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;background:linear-gradient(150deg,#c4b5fd,#f9a8d4);box-shadow:0 14px 34px rgba(60,40,120,.18);transition:transform .25s}
+.topic:hover{transform:translateY(-5px)}
 .topic img{width:100%;height:100%;object-fit:cover;display:block}
-.topic b{position:absolute;left:16px;bottom:14px;color:#fff;font-size:22px;text-shadow:0 2px 12px #0009}
-.topic span{position:absolute;left:14px;top:14px;background:#0009;color:#fff;padding:4px 10px;border-radius:99px;font-size:13px}
-.panel{margin:8px max(16px,4vw);background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(60,40,120,.1)}
-#q{width:100%;padding:14px 18px;border:1px solid #ddd6f3;border-radius:99px;font-size:16px;outline:none}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.row label{font-weight:700;color:#6b6285;margin-right:2px}
-.pill{border:1px solid #ddd6f3;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px}
-.pill.on{background:#6d28d9;color:#fff;border-color:#6d28d9}.pill i{font-style:normal;opacity:.65;font-size:12px}
-#count{margin:14px max(20px,4vw);color:#6b6285}
-.grid{columns:4;column-gap:16px;padding:0 max(16px,4vw) 40px}
-@media(max-width:1100px){.grid{columns:3}}@media(max-width:720px){.grid{columns:2}.topic{flex-basis:220px;height:300px}}
-.card{break-inside:avoid;margin:0 0 16px;background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 6px 20px rgba(60,40,120,.1)}
-.card img{width:100%;height:auto;display:block}
-.card .ph{padding:44px 16px;text-align:center;background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#7c3aed;font-weight:700}
-.card .m{padding:12px 14px}.card h3{margin:0 0 6px;font-size:16px;line-height:1.4}
-.tags{color:#7a7292;font-size:12px;line-height:1.6}.badge{display:inline-block;background:#f3e8ff;color:#6d28d9;border-radius:6px;padding:1px 7px;margin-right:5px}
-.play{color:#db2777;font-weight:700}
-dialog{border:0;border-radius:22px;padding:0;width:min(1080px,94vw);max-height:92vh;overflow:hidden}
-dialog::backdrop{background:#17122bb8}
-.dwrap{display:grid;grid-template-columns:1.15fr 1fr;max-height:92vh}
-@media(max-width:760px){.dwrap{grid-template-columns:1fr;overflow:auto}}
-.dmedia{background:#111;display:flex;align-items:center;justify-content:center;min-height:320px}
+.topic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(10,6,30,.72))}
+.topic b{position:absolute;left:18px;right:18px;bottom:34px;z-index:1;color:#fff;font-size:22px;letter-spacing:-.3px}
+.topic small{position:absolute;left:18px;bottom:14px;z-index:1;color:rgba(255,255,255,.85);font-size:13px}
+.topic .n{position:absolute;left:14px;top:14px;z-index:1;background:rgba(10,6,30,.55);backdrop-filter:blur(6px);color:#fff;padding:4px 11px;border-radius:99px;font-size:12.5px}
+@media(max-width:720px){.topic{flex-basis:196px;height:272px}header{padding-top:36px}}
+/* filter panel */
+.panel{margin-top:26px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:18px 20px;box-shadow:0 14px 38px rgba(80,50,140,.1)}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:#f1edfa;border-radius:99px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;padding:8px 18px;border-radius:99px;font-size:14.5px;cursor:pointer;color:#5b5470;display:flex;gap:6px;align-items:center}
+.seg button.on{background:#7c3aed;color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(124,58,237,.35)}
+.seg button i{font-style:normal;font-size:12px;opacity:.7}
+select{appearance:none;border:1px solid #e2d9f5;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border-radius:99px;padding:10px 36px 10px 16px;font-size:14.5px;color:#3d3654;cursor:pointer;outline:none}
+.reset{margin-left:auto;border:0;background:transparent;color:#8a7fa8;cursor:pointer;font-size:14px}
+.reset:hover{color:#db2777}
+.frow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.frow .lab{font-weight:700;color:#6b6285;font-size:14px;margin-right:2px;display:flex;gap:5px;align-items:center}
+.pill{border:1px solid #e2d9f5;background:#fff;border-radius:99px;padding:6px 13px;cursor:pointer;font-size:13.5px;color:#3d3654;transition:.15s}
+.pill:hover{border-color:#c4b5fd;color:#7c3aed}
+.pill.on{background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600}
+.pill i{font-style:normal;opacity:.6;font-size:11.5px;margin-left:3px}
+.listhead{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px}
+.listhead h2{font-size:26px;margin:0;letter-spacing:-.5px}
+.listhead span{color:#8a7fa8;font-size:14px}
+/* masonry overlay cards */
+.grid{columns:5;column-gap:16px;padding-bottom:10px}
+@media(max-width:1280px){.grid{columns:4}}@media(max-width:960px){.grid{columns:3}}@media(max-width:640px){.grid{columns:2;column-gap:12px}.wrap{padding:0 14px}}
+.card{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;background:linear-gradient(150deg,#ddd6fe,#fbcfe8);box-shadow:0 8px 24px rgba(60,40,120,.12);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,40,120,.22)}
+.card .media{position:relative;line-height:0}
+.card img{width:100%;height:auto;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.035)}
+.card .ph{aspect-ratio:3/4;display:grid;place-items:center;color:#7c3aed;font-weight:800;font-size:20px;line-height:1.4;text-align:center;padding:20px;background:linear-gradient(150deg,#ede9fe,#fce7f3 60%,#dbeafe)}
+.card .shade{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(180deg,transparent,rgba(8,4,26,.78));pointer-events:none}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;pointer-events:none}
+.card h3{margin:0 0 5px;font-size:16.5px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.card .meta{font-size:12.5px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .kind{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(10,6,30,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);font-size:15px;line-height:1}
+.card .playable{position:absolute;top:12px;right:12px;background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(219,39,119,.4)}
+.card .playbtn{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.2s;pointer-events:none}
+.card .playbtn span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;background:rgba(10,6,30,.45);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.6);padding-left:4px}
+.card:hover .playbtn{opacity:1}
+#more{display:block;margin:18px auto 56px;background:#17122b;color:#fff;border:0;border-radius:99px;padding:14px 40px;font-size:15px;cursor:pointer}
+#more:hover{background:#7c3aed}
+.empty{text-align:center;color:#8a7fa8;padding:70px 0;font-size:16px;column-span:all}
+footer{border-top:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);backdrop-filter:blur(10px);padding:34px 24px 44px;text-align:center;color:#8a7fa8;font-size:13.5px;line-height:2}
+footer b{color:#3d3654}
+/* dialog */
+dialog{border:0;border-radius:24px;padding:0;width:min(1120px,95vw);max-height:92vh;overflow:hidden;box-shadow:0 30px 80px rgba(20,10,50,.45)}
+dialog::backdrop{background:rgba(16,10,38,.72);backdrop-filter:blur(4px)}
+.dwrap{display:grid;grid-template-columns:1.1fr 1fr;max-height:92vh}
+@media(max-width:760px){.dwrap{grid-template-columns:1fr;overflow:auto}.dmedia{min-height:300px!important}}
+.dmedia{background:#0d0a1a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;color:#fff;position:relative}
 .dmedia img,.dmedia video{width:100%;height:100%;max-height:92vh;object-fit:contain;display:block}
-.dbody{padding:24px;overflow:auto}.dbody h2{margin:0 0 8px}.dbody pre{white-space:pre-wrap;background:#f7f5ff;border-radius:12px;padding:14px;line-height:1.7;font-family:inherit}
-.btn{background:#6d28d9;color:#fff;border:0;border-radius:99px;padding:11px 22px;font-size:15px;cursor:pointer;margin-right:8px}
-.btn2{background:#fff;color:#6d28d9;border:1px solid #c4b5fd}
-#more{display:block;margin:0 auto 50px}
+.dbody{padding:28px;overflow:auto;background:#fff}
+.dbody h2{margin:10px 0 8px;font-size:24px;letter-spacing:-.4px;line-height:1.3}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{background:#f3e8ff;color:#6d28d9;border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.badge.gray{background:#f1f0f6;color:#6b6285}
+.dmeta{color:#8a7fa8;font-size:13px;margin:10px 0 4px;line-height:1.7}
+.dbody h4{margin:20px 0 8px;font-size:14px;color:#6b6285}
+.dbody pre{white-space:pre-wrap;background:#f8f6fd;border:1px solid #eee7fb;border-radius:14px;padding:15px;line-height:1.75;font-family:inherit;font-size:14.5px;max-height:280px;overflow:auto;margin:0}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;border:0;border-radius:99px;padding:11px 22px;font-size:14.5px;cursor:pointer;font-weight:600}
+.btn2{background:#fff;color:#6d28d9;border:1px solid #c4b5fd;font-weight:500}
+.xbtn{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,6,30,.5);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(6px)}
+.verr{padding:20px;text-align:center;line-height:1.8}.verr a{color:#f9a8d4;text-decoration:underline}
 </style></head><body>
-<header><h1>免费 AI 提示词合集</h1><p class="sub">8882 条视频与图片提示词，专题、模型、分类自由筛选。点开案例看完整画面与视频，一键复制 Prompt。</p></header>
-<section class="topics" id="topics"></section>
-<section class="panel">
-<input id="q" placeholder="搜索标题、提示词、标签…">
-<div class="row" id="types"><label>类型</label></div>
-<div class="row" id="models"><label>模型</label></div>
-<div class="row" id="cats"><label>分类</label></div>
-</section>
-<p id="count">加载中…</p>
-<main class="grid" id="grid"></main>
-<button class="btn" id="more">加载更多</button>
+<div class="halo"></div>
+<nav><div class="navin">
+ <a class="logo" href="./"><span class="mark">✦</span><span>AI<em>提示词库</em></span></a>
+ <div class="navlinks"><a class="on" href="./">提示词库</a><a href="#topics-sec">精选专题</a><a href="#list-sec">全部案例</a><a href="https://github.com/xiaoh2018/ai-prompts-hub" target="_blank" rel="noopener">GitHub</a></div>
+ <div class="navright"><span class="countbadge" id="navcount">加载中…</span><button class="cta" onclick="document.getElementById('list-sec').scrollIntoView({behavior:'smooth'})">开始探索</button></div>
+</div></nav>
+
+<header>
+ <span class="eyebrow">✦ 每日自动同步 · 持续更新中</span>
+ <h1>AI <span class="grad">提示词库</span></h1>
+ <p class="sub" id="herosub">已整合 <b>8,882</b> 条视频与图片提示词，覆盖 Muse、Seedance、GPT-Image 等主流模型。点开案例看完整画面与视频，一键复制 Prompt。</p>
+ <form class="searchbar" id="searchform">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+  <input id="q" placeholder="搜索标题或标签，如：怀旧、POV、自拍、特写…" autocomplete="off">
+  <button type="submit">搜索</button>
+ </form>
+ <div class="hot" id="hot"><span>热门：</span></div>
+</header>
+
+<div class="wrap">
+ <div class="secthead" id="topics-sec"><h2>精选专题</h2><span>按分类逛，点开直接筛选</span><span class="sp"></span>
+  <button class="arrowbtn" id="tprev" aria-label="向左">‹</button><button class="arrowbtn" id="tnext" aria-label="向右">›</button></div>
+ <section class="topics" id="topics"></section>
+
+ <section class="panel" id="panel">
+  <div class="prow">
+   <div class="seg" id="types"></div>
+   <select id="modelsel" aria-label="模型"></select>
+   <select id="sortsel" aria-label="排序">
+    <option value="rec">推荐排序</option><option value="video">可播放优先</option><option value="cover">有封面优先</option>
+   </select>
+   <button class="reset" id="reset">↺ 重置筛选</button>
+  </div>
+  <div class="frow" id="cats"></div>
+  <div class="frow" id="tags"></div>
+ </section>
+
+ <div class="listhead" id="list-sec"><h2 id="listtitle">全部提示词</h2><span id="count">加载中…</span></div>
+ <main class="grid" id="grid"></main>
+ <button id="more">加载更多</button>
+</div>
+
+<footer>
+ <b>AI 提示词库</b> · 数据整合自多个开源提示词仓库，每条标注来源与许可证，版权归原作者<br>
+ 封面经 jsDelivr CDN 加速并多源回退 · 仓库 <a href="https://github.com/xiaoh2018/ai-prompts-hub" target="_blank" rel="noopener" style="text-decoration:underline">github.com/xiaoh2018/ai-prompts-hub</a> 每日自动同步上游
+</footer>
+
 <dialog id="dlg"><div class="dwrap"><div class="dmedia" id="dmedia"></div><div class="dbody" id="dbody"></div></div></dialog>
+
 <script>
 let ALL=[],view=[],shown=0;const PAGE=60;
-let F={q:'',type:'全部',model:'全部',cat:'全部'};
+let F={q:'',type:'全部',model:'全部',cat:'全部',tag:'全部',sort:'rec'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function modelsOf(r){try{let m=r.models;if(typeof m==='string')m=JSON.parse(m.replace(/'/g,'"'));return Array.isArray(m)?m:[m].filter(Boolean)}catch(e){return[]}}
-function tagsOf(r){try{let m=r.tags;if(typeof m==='string')m=JSON.parse(m.replace(/'/g,'"'));return Array.isArray(m)?m:[]}catch(e){return[]}}
+const arr=v=>{try{if(typeof v==='string')v=JSON.parse(v.replace(/'/g,'"'));return Array.isArray(v)?v:[v].filter(Boolean)}catch(e){return[]}};
+const hasVideo=r=>r.video&&r.video!=='None';
+/* GitHub raw 封面加速：jsDelivr 官方为主，失败依次回退 jsdmirror → statically → raw 直连 */
+function accelChain(url){
+ if(!url)return[];
+ const m=url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+ if(!m)return[url];
+ const[,u,repo,br,path]=m;
+ return[
+  `https://cdn.jsdelivr.net/gh/${u}/${repo}@${br}/${path}`,
+  `https://cdn.jsdmirror.com/gh/${u}/${repo}@${br}/${path}`,
+  `https://cdn.statically.io/gh/${u}/${repo}/${br}/${path}`,
+  url];
+}
+function imgTag(url,alt){
+ const chain=accelChain(url);
+ return `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(chain[0])}" data-fb="${esc(chain.slice(1).join('|'))}" alt="${esc(alt||'')}" onerror="imgFb(this)">`;
+}
+window.imgFb=function(el){
+ const fb=(el.dataset.fb||'').split('|').filter(Boolean);
+ if(fb.length){el.dataset.fb=fb.slice(1).join('|');el.src=fb[0]}
+ else{el.outerHTML='<div class="ph">AI 提示词</div>'}
+};
 async function load(){
  const idx=await(await fetch('data/index.json')).json();
- const parts=await Promise.all(idx.shards.map(s=>fetch('data/'+s).then(r=>r.json())));
- ALL=parts.flat();
- // 有视频/有图优先
- ALL.sort((a,b)=>((b.video?2:b.cover?1:0)-(a.video?2:a.cover?1:0)));
- buildTopics();buildPills();apply();
+ ALL=(await Promise.all(idx.shards.map(s=>fetch('data/'+s).then(r=>r.json())))).flat();
+ const nv=ALL.filter(hasVideo).length,nc=ALL.filter(r=>r.cover).length;
+ $('navcount').textContent=`共 ${ALL.length.toLocaleString()} 条`;
+ $('herosub').innerHTML=`已整合 <b>${ALL.length.toLocaleString()}</b> 条视频与图片提示词，其中 <b>${nc.toLocaleString()}</b> 条带真实封面、<b>${nv}</b> 条可直接播放。点开案例看完整画面，一键复制 Prompt。`;
+ buildHot();buildTopics();buildFilters();
+ const p=new URLSearchParams(location.search);
+ if(p.get('q')){$('q').value=p.get('q');F.q=p.get('q')}
+ apply();
 }
-function countBy(fn){const m=new Map();ALL.forEach(r=>fn(r).forEach(k=>m.set(k,(m.get(k)||0)+1)));return[...m].sort((a,b)=>b[1]-a[1])}
+function countBy(fn){const m=new Map();ALL.forEach(r=>fn(r).forEach(k=>k&&m.set(k,(m.get(k)||0)+1)));return[...m].sort((a,b)=>b[1]-a[1])}
+function buildHot(){
+ const hot=countBy(r=>arr(r.tags)).slice(0,6).map(([t])=>t);
+ $('hot').innerHTML='<span>热门：</span>'+hot.map(t=>`<button data-t="${esc(t)}">#${esc(t)}</button>`).join('');
+ $('hot').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.t;F.q=b.dataset.t;apply();$('list-sec').scrollIntoView({behavior:'smooth'})});
+}
 function buildTopics(){
- const cats=countBy(r=>[r.category||'其他']).slice(0,10);
+ const cats=countBy(r=>[r.category||'其他']).filter(([c])=>c!=='video').slice(0,12);
  $('topics').innerHTML=cats.map(([c,n])=>{
-  const cover=(ALL.find(r=>r.category===c&&r.cover)||{}).cover||'';
-  return `<div class="topic" data-cat="${esc(c)}">${cover?`<img loading="lazy" src="${esc(cover)}">`:''}<span>${n} 个示例</span><b>${esc(c)}</b></div>`}).join('');
- document.querySelectorAll('.topic').forEach(el=>el.onclick=()=>{F.cat=el.dataset.cat;buildPills();apply();window.scrollTo({top:600,behavior:'smooth'})});
+  const cov=(ALL.find(r=>r.category===c&&r.cover)||{}).cover||'';
+  return `<div class="topic" data-cat="${esc(c)}">${cov?imgTag(cov,c):''}<span class="n">${n} 个示例</span><b>${esc(c)}</b><small>点击查看专题 →</small></div>`}).join('');
+ document.querySelectorAll('.topic').forEach(el=>el.onclick=()=>{F.cat=el.dataset.cat;buildFilters();apply();$('list-sec').scrollIntoView({behavior:'smooth'})});
+ $('tprev').onclick=()=>$('topics').scrollBy({left:-560,behavior:'smooth'});
+ $('tnext').onclick=()=>$('topics').scrollBy({left:560,behavior:'smooth'});
 }
-function pillRow(el,items,key){
- el.innerHTML=`<label>${el.id==='types'?'类型':el.id==='models'?'模型':'分类'}</label>`+
-  items.map(([k,n])=>`<button class="pill ${F[key]===k?'on':''}" data-k="${esc(k)}">${esc(k)} <i>${n}</i></button>`).join('');
- el.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{F[key]=b.dataset.k;buildPills();apply()});
+function pillRow(el,items,key,label){
+ el.innerHTML=`<span class="lab">${label}</span>`+items.map(([k,n])=>
+  `<button class="pill ${F[key]===k?'on':''}" data-k="${esc(k)}">${key==='tag'&&k!=='全部'?'#':''}${esc(k)}<i>${n}</i></button>`).join('');
+ el.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{F[key]=b.dataset.k;buildFilters();apply()});
 }
-function buildPills(){
- pillRow($('types'),[['全部',ALL.length],['视频',ALL.filter(r=>r.type!=='image').length],['图片',ALL.filter(r=>r.type==='image').length],['可播放',ALL.filter(r=>r.video).length]],'type');
- pillRow($('models'),[['全部',ALL.length],...countBy(modelsOf).slice(0,14)],'model');
- pillRow($('cats'),[['全部',ALL.length],...countBy(r=>[r.category||'其他']).slice(0,16)],'cat');
+function buildFilters(){
+ const types=[['全部',ALL.length],['视频',ALL.filter(r=>r.type!=='image').length],['图片',ALL.filter(r=>r.type==='image').length],['可播放',ALL.filter(hasVideo).length]];
+ $('types').innerHTML=types.map(([k,n])=>`<button class="${F.type===k?'on':''}" data-k="${k}">${k==='视频'?'🎬 ':k==='图片'?'🖼 ':k==='可播放'?'▶ ':''}${k}<i>${n}</i></button>`).join('');
+ $('types').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.type=b.dataset.k;buildFilters();apply()});
+ const models=[['全部',ALL.length],...countBy(r=>arr(r.models)).slice(0,30)];
+ $('modelsel').innerHTML=models.map(([k,n])=>`<option value="${esc(k)}" ${F.model===k?'selected':''}>${k==='全部'?'全部模型':esc(k)}（${n}）</option>`).join('');
+ pillRow($('cats'),[['全部',ALL.length],...countBy(r=>[r.category||'其他']).slice(0,14)],'cat','📁 分类');
+ pillRow($('tags'),[['全部',ALL.length],...countBy(r=>arr(r.tags)).slice(0,22)],'tag','🏷 标签');
 }
 function apply(){
  const q=F.q.trim().toLowerCase();
  view=ALL.filter(r=>{
   if(F.type==='视频'&&r.type==='image')return false;
   if(F.type==='图片'&&r.type!=='image')return false;
-  if(F.type==='可播放'&&!r.video)return false;
-  if(F.model!=='全部'&&!modelsOf(r).includes(F.model))return false;
-  if(F.cat!=='全部'&&r.category!==F.cat)return false;
-  if(q&&!(r.title+' '+r.prompt+' '+(r.promptZh||'')+' '+tagsOf(r).join(' ')).toLowerCase().includes(q))return false;
+  if(F.type==='可播放'&&!hasVideo(r))return false;
+  if(F.model!=='全部'&&!arr(r.models).includes(F.model))return false;
+  if(F.cat!=='全部'&&(r.category||'其他')!==F.cat)return false;
+  if(F.tag!=='全部'&&!arr(r.tags).includes(F.tag))return false;
+  if(q&&!(r.title+' '+r.prompt+' '+(r.promptZh||'')+' '+arr(r.tags).join(' ')+' '+(r.category||'')).toLowerCase().includes(q))return false;
   return true});
- shown=0;$('grid').innerHTML='';more();
- $('count').textContent=`共 ${view.length} 条`;
+ const score=r=>(hasVideo(r)?2:r.cover?1:0);
+ if(F.sort==='video')view.sort((a,b)=>(hasVideo(b)-hasVideo(a))||score(b)-score(a));
+ else if(F.sort==='cover')view.sort((a,b)=>((b.cover?1:0)-(a.cover?1:0))||score(b)-score(a));
+ else view.sort((a,b)=>score(b)-score(a));
+ shown=0;$('grid').innerHTML='';
+ $('listtitle').textContent=F.cat!=='全部'?F.cat+' 专题':'全部提示词';
+ more();
 }
 function card(r,i){
- const media=r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="">`:`<div class="ph">${esc(r.category||'AI 提示词')}</div>`;
- return `<article class="card" data-i="${i}">${media}<div class="m"><h3>${esc(r.title)}</h3>
- <div class="tags">${r.video?'<span class="play">▶ 可播放</span> ':'<span class="badge">无视频源</span> '}${modelsOf(r).map(m=>`<span class="badge">${esc(m)}</span>`).join('')}${esc(tagsOf(r).join(' · '))}</div></div></article>`;
+ const media=r.cover?imgTag(r.cover,r.title):`<div class="ph">${esc(r.category||'AI 提示词')}</div>`;
+ const kind=r.type==='image'?'🖼':'🎬';
+ const meta=[r.type==='image'?'图片':'视频',r.ratio,...arr(r.tags).slice(0,3).map(t=>'#'+t)].filter(Boolean).join(' · ');
+ return `<article class="card" data-i="${i}"><div class="media">${media}
+  <span class="shade"></span><span class="kind">${kind}</span>
+  ${hasVideo(r)?'<span class="playable">▶ 可播放</span><span class="playbtn"><span>▶</span></span>':''}
+  <div class="cap"><h3>${esc(r.title)}</h3><div class="meta">${esc(meta)}</div></div>
+ </div></article>`;
 }
 function more(){
  const slice=view.slice(shown,shown+PAGE);
- $('grid').insertAdjacentHTML('beforeend',slice.map((r,j)=>card(r,shown+j)).join(''));
+ if(!view.length)$('grid').innerHTML='<div class="empty">没有符合条件的提示词，换个关键词或重置筛选试试。</div>';
+ else $('grid').insertAdjacentHTML('beforeend',slice.map((r,j)=>card(r,shown+j)).join(''));
  shown+=slice.length;
  $('more').style.display=shown<view.length?'block':'none';
- document.querySelectorAll('.card').forEach(el=>el.onclick=()=>openDlg(view[+el.dataset.i]));
+ $('count').textContent=`共 ${view.length.toLocaleString()} 条 · 已展示 ${Math.min(shown,view.length).toLocaleString()}`;
+ document.querySelectorAll('.card:not([data-bound])').forEach(el=>{el.dataset.bound=1;el.onclick=()=>openDlg(view[+el.dataset.i])});
 }
 function openDlg(r){
- $('dmedia').innerHTML=r.video
-  ?`<video controls autoplay playsinline poster="${esc(r.cover||'')}" src="${esc(r.video)}"></video>`
-  :(r.cover?`<img src="${esc(r.cover)}">`:`<div class="ph" style="color:#fff">无预览图</div>`);
- $('dbody').innerHTML=`<h2>${esc(r.title)}</h2>
- <p class="tags">${modelsOf(r).map(m=>`<span class="badge">${esc(m)}</span>`).join('')} ${esc(r.category||'')} ${esc(r.ratio||'')} · 来源 ${esc(r.source||'')} · ${esc(r.license||'')}</p>
- ${r.promptZh?`<h4>中文提示词</h4><pre>${esc(r.promptZh)}</pre>`:''}
+ const coverChain=accelChain(r.cover);
+ $('dmedia').innerHTML='<button class="xbtn" onclick="document.getElementById(\'dlg\').close()">✕</button>'+(hasVideo(r)
+  ?`<video controls autoplay playsinline preload="metadata" poster="${esc(coverChain[0]||'')}" src="${esc(r.video)}"></video><div class="verr" hidden>视频源加载失败，已显示封面。${r.sourceUrl?`<a target="_blank" rel="noopener" href="${esc(r.sourceUrl)}">去原帖看</a>`:''}</div>`
+  :(r.cover?imgTag(r.cover,r.title):'<div class="ph" style="background:none;color:#fff">无预览图</div>'));
+ const v=$('dmedia').querySelector('video');
+ if(v){let triedBackup=false;
+  v.onerror=()=>{
+   if(!triedBackup&&r.videoBackup){triedBackup=true;const t=v.currentTime||0;
+    v.src=r.videoBackup;v.load();
+    v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}v.play().catch(()=>{})},{once:true});
+    return}
+   v.hidden=true;const e=$('dmedia').querySelector('.verr');e.hidden=false;
+   if(r.cover)e.insertAdjacentHTML('beforebegin',imgTag(r.cover,r.title))}};
+ $('dbody').innerHTML=`<div class="badges">${arr(r.models).map(m=>`<span class="badge">${esc(m)}</span>`).join('')}<span class="badge gray">${esc(r.category||'')}</span>${r.ratio?`<span class="badge gray">${esc(r.ratio)}</span>`:''}</div>
+ <h2>${esc(r.title)}</h2>
+ <p class="dmeta">${arr(r.tags).map(t=>'#'+esc(t)).join(' ')}<br>来源 ${esc(r.source||'')} · ${esc(r.license||'')}</p>
+ ${r.promptZh?`<h4>中文提示词</h4><pre>${esc(r.promptZh)}</pre><div class="dbtns"><button class="btn" id="copyZh">复制中文提示词</button></div>`:''}
  <h4>Prompt</h4><pre>${esc(r.prompt)}</pre>
- <button class="btn" id="copy">一键复制 Prompt</button>
- ${r.sourceUrl?`<a class="btn btn2" style="text-decoration:none" target="_blank" href="${esc(r.sourceUrl)}">原帖</a>`:''}
- <button class="btn btn2" onclick="document.getElementById('dlg').close()">关闭</button>`;
- $('copy').onclick=async e=>{await navigator.clipboard.writeText(r.promptZh||r.prompt);e.target.textContent='已复制 ✓'};
+ <div class="dbtns"><button class="btn" id="copy">一键复制 Prompt</button>
+ ${r.sourceUrl?`<a class="btn btn2" target="_blank" rel="noopener" href="${esc(r.sourceUrl)}">查看原帖</a>`:''}
+ <button class="btn btn2" onclick="document.getElementById('dlg').close()">关闭</button></div>`;
+ const bind=(id,txt)=>{const b=$(id);if(b)b.onclick=async()=>{await navigator.clipboard.writeText(txt);b.textContent='已复制 ✓'}};
+ bind('copy',r.prompt);bind('copyZh',r.promptZh);
  $('dlg').showModal();
 }
-$('q').oninput=e=>{F.q=e.target.value;apply()};
+let deb;
+$('q').oninput=e=>{clearTimeout(deb);deb=setTimeout(()=>{F.q=e.target.value;history.replaceState(null,'',F.q?'?q='+encodeURIComponent(F.q):location.pathname);apply()},250)};
+$('searchform').onsubmit=e=>{e.preventDefault();F.q=$('q').value;apply();$('list-sec').scrollIntoView({behavior:'smooth'})};
+$('modelsel').onchange=e=>{F.model=e.target.value;apply()};
+$('sortsel').onchange=e=>{F.sort=e.target.value;apply()};
+$('reset').onclick=()=>{F={q:'',type:'全部',model:'全部',cat:'全部',tag:'全部',sort:'rec'};$('q').value='';$('sortsel').value='rec';history.replaceState(null,'',location.pathname);buildFilters();apply()};
 $('more').onclick=more;
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){$('dlg').close();$('dmedia').innerHTML=''}});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<view.length)more()},{rootMargin:'900px'}).observe($('more'));
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>$('dmedia').innerHTML='');
 load();
 </script></body></html>
